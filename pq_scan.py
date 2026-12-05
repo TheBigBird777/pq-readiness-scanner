@@ -38,7 +38,9 @@ RULES = [
      "Diffie-Hellman (finite field)", "CRITICAL",
      "ML-KEM-768 (FIPS 203); hybrid X25519MLKEM768 for TLS",
      "Shor's algorithm solves finite-field discrete logs. " + TIMELINE),
-    (r"\bDSA\b|BEGIN DSA (PRIVATE|PUBLIC) KEY", "DSA",
+    # The lookbehinds stop ML-DSA / SLH-DSA (the PQ replacements) matching
+    # as classical DSA: the hyphen is a word boundary, so plain \bDSA\b hits them.
+    (r"(?<!ML-)(?<!SLH-)(?<!ML_)(?<!SLH_)\bDSA\b|BEGIN DSA (PRIVATE|PUBLIC) KEY", "DSA",
      "CRITICAL", "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) as the conservative option",
      "Discrete-log based; broken by Shor. " + TIMELINE),
     (r"\bMD5\b|\bmd5\s*\(", "MD5", "BROKEN (classical)", "SHA-384 or SHA3-256",

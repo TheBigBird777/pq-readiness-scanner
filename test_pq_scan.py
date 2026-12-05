@@ -39,6 +39,18 @@ assert len(findings) == 1, findings
 assert "ECDSA" in findings[0]["algorithm"], findings
 assert all(f["algorithm"] != "DSA" for f in findings), findings
 
+# 2b. The PQ replacements themselves must never be flagged: ML-DSA and
+# SLH-DSA are FIPS 204 / FIPS 205, not classical DSA.
+for text in ("sig = ml_dsa.sign(sk, msg)  # ML-DSA-65 (FIPS 204)\n",
+             "use SLH-DSA (FIPS 205) for firmware\n",
+             "algo = 'slh_dsa_sha2_128s'\n", "ML-DSA-87\n"):
+    assert scan_text(text) == [], (text, scan_text(text))
+    assert exit_code_for(text) == 0, text
+# ...while real classical DSA still is.
+for text in ("key = DSA.generate(2048)\n", "-----BEGIN DSA PRIVATE KEY-----\n"):
+    findings = scan_text(text)
+    assert [f["algorithm"] for f in findings] == ["DSA"], (text, findings)
+
 # 3. AES-128 is INFO only, and never fails the run.
 findings = scan_text('cipher = "aes-128-gcm"\n')
 assert len(findings) == 1 and findings[0]["severity"] == "INFO", findings

@@ -30,8 +30,13 @@ as a vulnerability, and it never affects the exit code. Only CNSA 2.0
 
 Why now: **harvest now, decrypt later.** Anything encrypted with RSA or ECC
 today can be recorded and decrypted once a cryptographically relevant
-quantum computer exists. On Dec 2, 2026 the NSA, CISA and the White House
-cyber office jointly urged an immediate move to post-quantum cryptography.
+quantum computer exists. On 2 December 2026 the NSA advised National
+Security Systems owners, operators and vendors to "immediately accelerate
+the transition" to post-quantum cryptography
+([NSA](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/)),
+and a same-day joint statement from ONCD, NSA and CISA urged industry and
+government to "expeditiously upgrade" digital infrastructure
+([joint statement](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/)).
 And by Mosca's inequality: if your data must stay secret X years and
 migration takes Y years, you're already late when X + Y exceeds the years
 until a cryptographically relevant quantum computer.
@@ -58,3 +63,7 @@ by hand. It reads code — it never sends anything anywhere.
 ## License
 
 MIT
+
+## Support
+
+If this project saved you time, you can support its development on Ko-fi: https://ko-fi.com/shirebound
